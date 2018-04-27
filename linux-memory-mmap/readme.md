@@ -1,4 +1,5 @@
 mmap函数是unix/linux下的系统调用。
+
 当存在客户－服务程序中复制文件时候，其数据流如下，要经历四次数据复制，开销很大。
 
 ![Image text](https://github.com/lansheng228/study-hard/blob/master/img-folder/four-copy.png)
@@ -74,49 +75,79 @@ MAP_LOCKED 将映射区域锁定住，这表示该区域不会被置换（swap�
 
 
 以下示例代码，在ubuntu 16.04.4上测试通过。gcc版本：5.4.0
+
 使用dd命令，可以创建任意大小的测试文件。
+
 比如：dd if=/dev/zero of=/tmp/hello.txt bs=4096 count=1
+
 即在/tmp目录下创建一个大小为4096的文件。
 
 1  共享映射
+
 修改共享内存中的文件内容.
+
 代码见lianxi1.c
 
 编译：
+
 $ gcc -c lianxi1.c
+
 链接:
+
 $ gcc -o out1 lianxi1.o
+
 执行, 参数为一个文件全路径。例如在/tmp下创建一个hello1.txt,存入hello单词:
+
 $ ./out1 /tmp/hello1.txt
+
 执行完毕后发现文件中的第一个字母h变成了0。
+
 程序将文件映射到了内存中，并将第一个字符进行了修改并同步到了磁盘文件中。
 
 2  父子进程通信
+
 使用fork创建进程，父子进程分别往共享内存中写入各自字符串，并读出。
+
 代码见lianxi2.c
 
 编译：
+
 $ gcc -c lianxi2.c
+
 链接:
+
 $ gcc -o out2 lianxi2.o
+
 执行:
+
 $ ./out2
+
 这段代码，根据父子进程的sleep时间长短不同，输出会有不同。
 
 3  内存访问溢出
+
 linux采用的是页式管理机制，使用mmap()映射普通文件后，进程会在自己的地址空间新增一块空间，空间大小由mmap()的len参数指定。但是，进程并不一定能够对全部新增空间都能进行有效访问。进程能够访问的有效地址大小取决于文件被映射部分的大小。决定进程能访问的大小是容纳文件被映射部分的最小页面数。如下图。
 ![Image text](https://github.com/lansheng228/study-hard/blob/master/img-folder/process-space.png)
+
 
 代码见lianxi3.c
 
 编译：
+
 $ gcc -c lianxi3.c
+
 链接:
+
 $ gcc -o out3 lianxi3.o
+
 执行, 参数为一个文件全路径。例如在/tmp下创建h三个文件，分别对应文件大小大于一页内存大小的dayu.txt,文件大小小于一页内存大小的xiaoyu.txt, 文件大小等于一页内存大小的dengyu.txt:
+
 $ ./out3 dayu.txt
+
 $ ./out3 xiaoyu.txt
+
 $ ./out3 dengyu.txt
+
 
 修改代码中的测试用例，多次编译、链接、执行。
 

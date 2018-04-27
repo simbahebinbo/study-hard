@@ -1,10 +1,11 @@
 mmap函数是unix/linux下的系统调用。
 当存在客户－服务程序中复制文件时候，其数据流如下，要经历四次数据复制，开销很大。
 
+![Image text](https://github.com/lansheng228/study-hard/blob/master/img-folder/four-copy.png)
 
 
 如果采用共享内存的方式，那么将大大优化IO操作，数据流变成了如下，数据只复制两次：
-
+![Image text](https://github.com/lansheng228/study-hard/blob/master/img-folder/two-copy.png)
 
 
 映射文件或设备到内存中，取消映射就是munmap函数。
@@ -68,6 +69,8 @@ MAP_LOCKED 将映射区域锁定住，这表示该区域不会被置换（swap�
 6、参数offset：
 
 文件映射的偏移量，通常设置为0，代表从文件最前方开始对应，offset必须是分页大小的整数倍。如下图内存映射文件的示例。
+![Image text](https://github.com/lansheng228/study-hard/blob/master/img-folder/file-map.png)
+
 
 
 以下示例代码，在ubuntu 16.04.4上测试通过。gcc版本：5.4.0
@@ -102,6 +105,7 @@ $ ./out2
 
 3  内存访问溢出
 linux采用的是页式管理机制，使用mmap()映射普通文件后，进程会在自己的地址空间新增一块空间，空间大小由mmap()的len参数指定。但是，进程并不一定能够对全部新增空间都能进行有效访问。进程能够访问的有效地址大小取决于文件被映射部分的大小。决定进程能访问的大小是容纳文件被映射部分的最小页面数。如下图。
+![Image text](https://github.com/lansheng228/study-hard/blob/master/img-folder/process-space.png)
 
 代码见lianxi3.c
 

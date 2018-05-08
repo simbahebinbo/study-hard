@@ -2,6 +2,8 @@
 
 ![Image text](https://github.com/lansheng228/study-hard/blob/master/img-folder/expression.png)
 
+操作系统： ubuntu 18.04
+gcc version 7.3.0
 
 编译、链接：
 

@@ -88,13 +88,9 @@ MAP_LOCKED 将映射区域锁定住，这表示该区域不会被置换（swap�
 
 代码见lianxi1.c
 
-编译：
+编译、链接：
 
-$ gcc -c lianxi1.c
-
-链接:
-
-$ gcc -o out1 lianxi1.o
+$ gcc lianxi1.c -o out1
 
 执行, 参数为一个文件全路径。例如在/tmp下创建一个hello1.txt,存入hello单词:
 
@@ -110,13 +106,9 @@ $ ./out1 /tmp/hello1.txt
 
 代码见lianxi2.c
 
-编译：
+编译、链接：
 
-$ gcc -c lianxi2.c
-
-链接:
-
-$ gcc -o out2 lianxi2.o
+$ gcc  lianxi2.c  -o out2
 
 执行:
 
@@ -132,13 +124,9 @@ linux采用的是页式管理机制，使用mmap()映射普通文件后，进程
 
 代码见lianxi3.c
 
-编译：
+编译、链接：
 
-$ gcc -c lianxi3.c
-
-链接:
-
-$ gcc -o out3 lianxi3.o
+$ gcc lianxi3.c -o out3
 
 执行, 参数为一个文件全路径。例如在/tmp下创建h三个文件，分别对应文件大小大于一页内存大小的dayu.txt,文件大小小于一页内存大小的xiaoyu.txt, 文件大小等于一页内存大小的dengyu.txt:
 

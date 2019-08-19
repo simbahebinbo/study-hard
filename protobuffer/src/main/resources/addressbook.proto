@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package protobuf;
+
+import "google/protobuf/wrappers.proto";
+
+option java_package = "com.exam.protobuf";
+option java_outer_classname = "AddressBookProtos";
+
+message Person {
+  google.protobuf.StringValue name = 1;
+  google.protobuf.Int32Value id = 2;
+  google.protobuf.StringValue email = 3;
+
+  repeated google.protobuf.StringValue numbers = 4;
+}
+
+message AddressBook {
+  repeated Person people = 1;
+}
+
+

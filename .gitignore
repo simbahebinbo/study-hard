@@ -1,4 +1,7 @@
 *.class
 .idea/
+.gradle/
+build/
 __pycache__
+formulae
 

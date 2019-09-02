@@ -18,7 +18,7 @@ apply plugin: 'eclipse'
 
 group 'com.exam'
 version = new Date().format('yyyyMMdd') + '-SNAPSHOT'
-archivesBaseName = 'protobuffer'
+archivesBaseName = 'java-protobuf-demo'
 description = ''
 
 
